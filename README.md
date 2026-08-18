@@ -1,24 +1,27 @@
 # To-Do List API Plan
 
-## About the Task
-This task is about planning the APIs required for a simple To-Do List application using Express.js.
-The API plan contains the endpoints required to add, view, update and delete tasks.
+## About
+This task is about planning APIs for a simple To-Do List application.
+The APIs can be used to add, view, update and delete tasks.
 
-## APIs Planned
-* POST /api/tasks - Add a new task
+## APIs
+
+* POST /api/tasks - Add a task
 * GET /api/tasks - Get all tasks
 * GET /api/tasks/:id - Get one task
 * PUT /api/tasks/:id - Update a task
 * DELETE /api/tasks/:id - Delete a task
 
+## Unique ID
+I planned to use an auto-increment ID for each task. The database will automatically give a new number to each task.
+
+## Optional Features
+
+* Mark a task as completed
+* Filter completed and incomplete tasks
+* Search for tasks
+
 ## What I Learned
-
-From this task, I learned how different HTTP methods are used for different operations.
-I also learned how API endpoints are planned and how a task ID can be used to work with a particular task.
-
-## Technologies
-
-* Node.js
-* Express.js
-* REST API
-* JSON
+I learned how to choose the correct HTTP method for different operations. I also understood how task IDs are used to identify a particular task and how status codes are used when an API request is successful or has an error.
+## Author
+**Shaikh Tausif**
