@@ -1,173 +1,183 @@
 # API Plan for To-Do List App
 
-## Introduction
-This document contains the APIs needed for the To-Do List application. These APIs will be used for performing different operations on tasks.
-
-The APIs are planned using REST API methods like POST, GET, PUT and DELETE.
-
 ## 1. Add Task
+  Method: POST   
+  Endpoint:  /api/tasks   
 
-### API Endpoint
-POST /api/tasks
-
-### Purpose
-This API is used to add a new task to the To-Do List.
-
-### Request Body
+Purpose: Add a new task.
+Request Body:
 json
 {
   "title": "Complete assignment",
-  "description": "Finish the API task"
+  "description": "Finish API task"
 }
-
-### Expected Response
+         
+Response: 
 json
 {
   "id": 1,
   "title": "Complete assignment",
-  "description": "Finish the API task",
+  "description": "Finish API task",
   "completed": false
 }
+         
+Status Codes:  
+* 201    - Task created
+* 400    - Invalid data
 
-### Unique Identifier
-Each new task will get a unique ID. For example, the first task can have ID 1 and the next task can have ID 2.
-
-### Reason
-
-I used the POST method because a new task is being created. The title and description of the task will be sent in the request body.
-
+Reason:   POST is used because we are creating a new task.
 
 ## 2. Get All Tasks
 
-### API Endpoint
-
-GET /api/tasks
-
-### Purpose
-This API is used to get all the tasks from the To-Do List.
-
-### Request Body
-No request body is required.
-
-### Expected Response
+  Method: GET   
+  Endpoint: /api/tasks   
+  Purpose: Get all tasks.
+  Response:  
 json
 [
   {
     "id": 1,
     "title": "Complete assignment",
-    "description": "Finish the API task",
+    "description": "Finish API task",
     "completed": false
-  },
-  {
-    "id": 2,
-    "title": "Study Node.js",
-    "description": "Practice Express.js",
-    "completed": true
   }
 ]
+         
 
-### Reason
+Status Code:  
 
-I used the GET method because this API is only used to get the tasks. The frontend can use this API to show all the tasks to the user.
+200 - Tasks received successfully
 
-## 3. Get a Single Task
+Reason:GET is used to get data from the server.
 
-### API Endpoint
-
-GET /api/tasks/:id
-
-### Purpose
-This API is used to get the details of one particular task.
-
-For example:
-GET /api/tasks/1
-
-### Request Body
-
-No request body is required.
-### Expected Response
-
+## 3. Get One Task
+  Method: GET   
+  Endpoint: /api/tasks/:id   
+  Purpose: Get one task using its ID.
+  Example:/api/tasks/1   
+  Response:  
 json
 {
   "id": 1,
   "title": "Complete assignment",
-  "description": "Finish the API task",
+  "description": "Finish API task",
   "completed": false
 }
-
-### Reason
-
-I used the GET method because we are getting information. The task ID is given in the URL so that the API knows which task we want to get.
-
+         
+Status Codes:  
+200    - Task found
+404    - Task not found
+Reason:   The ID tells the server which task we want.
 
 ## 4. Update Task
+  Method: PUT   
+  Endpoint:/api/tasks/:id   
+  Purpose:Update an existing task.
+Request Body:  
 
-### API Endpoint
-
-PUT /api/tasks/:id
-
-### Purpose
-This API is used to update an existing task.
-For example:
-PUT /api/tasks/1
-
-### Request Body
 json
 {
-  "title": "Complete Express.js assignment",
-  "description": "Finish the API planning task"
+  "title": "Complete Express assignment",
+  "description": "Finish the API work"
 }
 
-### Expected Response
+Response:  
 json
 {
   "id": 1,
-  "title": "Complete Express.js assignment",
-  "description": "Finish the API planning task",
+  "title": "Complete Express assignment",
+  "description": "Finish the API work",
   "completed": false
 }
+  Status Codes:  
 
-### Reason
+* 200    - Task updated
+* 400    - Invalid data
+* 404    - Task not found
 
-I used the PUT method because an existing task is being updated. The ID in the URL is used to find the task that needs to be changed.
+Reason:PUT is used to change an existing task.
 
 ## 5. Delete Task
 
-### API Endpoint
-DELETE /api/tasks/:id
+  Method:DELETE   
+  Endpoint: /api/tasks/:id   
+  Purpose: Delete a task.
+  Example: /api/tasks/1   
 
-### Purpose
-This API is used to delete a task from the To-Do List.
-For example: DELETE /api/tasks/1
-
-### Request Body
-No request body is required.
-
-### Expected Response
+  Response:
 json
 {
   "message": "Task deleted successfully"
 }
+         
+  Status Codes:  
+* 200    - Task deleted
+* 404    - Task not found
+  Reason: DELETE is used to remove a task.
 
-### Reason
+## 6. Unique ID
+I will use an auto-increment ID for tasks.
 
-I used the DELETE method because the purpose of this API is to remove a task. The task ID is used to identify which task should be deleted.
+Example:
 
-## CRUD Operations Overview
-These APIs together perform the main CRUD operations of the To-Do List app.
+ text
+Task 1 -> ID 1
+Task 2 -> ID 2
+Task 3 -> ID 3
+         
 
-* Create: POST /api/tasks is used to add a new task.
-* Read: GET /api/tasks and GET /api/tasks/:id are used to get tasks.
-* Update: PUT /api/tasks/:id is used to update a task.
-* Delete: DELETE /api/tasks/:id is used to delete a task.
+The database will automatically give the next ID when a new task is added.
 
-So, these APIs cover the basic operations that are required for the To-Do List application.
+This ID will be used for updating, finding and deleting a particular task.
 
-## Possible Challenges
-While implementing these APIs, some problems may occur.
+## 7. Error Responses
+If the task is not found:
+json
+{
+  "message": "Task not found"
+}
+         
+Status code: 404   
+If required data is missing:
 
-* We need to make sure every task gets a unique ID.
-* The task title should be checked before adding a new task.
-* We need to handle the case when a task ID does not exist.
-* The API should return a proper response when something goes wrong.
-* The frontend and backend should use the correct API endpoint and request data.
+json
+{
+  "message": "Title is required"
+}
+         
+Status code:    400   
+If there is a server problem:
+
+json
+{
+  "message": "Internal server error"
+}
+         
+
+Status code:500   
+
+## 8. CRUD
+
+| Operation | Method | Endpoint             |
+| --------- | ------ | ----------------     |
+| Create    | POST   |    /api/tasks        |
+| Read all  | GET    |    /api/tasks        |
+| Read one  | GET    |    /api/tasks/:id    |
+| Update    | PUT    |    /api/tasks/:id    |
+| Delete    | DELETE |    /api/tasks/:id    |
+
+
+## 9. Optional Features
+
+*   Mark task complete:      PATCH /api/tasks/:id/status   
+*   Filter tasks:      GET /api/tasks?completed=true   
+*   Search tasks:      GET /api/tasks?search=assignment   
+
+These can be added later if needed.
+
+## 10. What I Learned
+
+I understood that different HTTP methods are used for different operations. POST is for creating, GET is for getting, PUT is for updating and DELETE is for removing data.
+
+I also understood how IDs are used to identify individual tasks and how status codes tell us whether an API request was successful or had an error.
+>>>>>>> 0a24e4b (Update project files)
